@@ -1,0 +1,10 @@
+# This project has zero third-party Python dependencies by design.
+#
+# The HTTP server uses the standard library's http.server, the LLM calls
+# use urllib.request instead of the official anthropic/openai SDKs, and
+# persistence uses sqlite3 from the standard library. See README.md
+# ("Why no dependencies?") for the reasoning.
+#
+# Nothing to install -- `pip install -r requirements.txt` is a no-op and
+# is only kept here so tooling that expects this file to exist doesn't
+# break.

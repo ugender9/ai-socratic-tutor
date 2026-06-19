@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Socratic — a tutor that asks, not tells</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="wordmark"><span class="wordmark-q">?</span>Socratic</div>
+
+    <nav class="subject-pills" id="subjectPills" aria-label="Subject">
+      <button class="pill is-active" data-subject="math">Math</button>
+      <button class="pill" data-subject="science">Science</button>
+      <button class="pill" data-subject="programming">Code</button>
+      <button class="pill" data-subject="writing">Writing</button>
+      <button class="pill" data-subject="general">General</button>
+    </nav>
+
+    <button id="resetBtn" class="ghost-btn" hidden>New session</button>
+  </header>
+
+  <main class="chat-shell">
+
+    <section id="startScreen" class="start-screen">
+      <p class="start-screen__eyebrow">Before we begin</p>
+      <h1 class="start-screen__title">What are you working on?</h1>
+      <p class="start-screen__hint">
+        I won't give you the answer — I'll ask questions until you find it yourself.
+        Paste your problem, or just describe what you're stuck on.
+      </p>
+      <textarea
+        id="topicInput"
+        class="start-screen__input"
+        placeholder="e.g. “I need to solve for x in 3x + 7 = 22 and I don't know where to start.”"
+        rows="3"
+      ></textarea>
+      <button id="startBtn" class="primary-btn">Start session</button>
+    </section>
+
+    <section id="chatThread" class="chat-thread" hidden aria-live="polite"></section>
+
+  </main>
+
+  <footer class="composer" id="composer" hidden>
+    <div class="staircase" id="staircase" role="img" aria-label="Hint level">
+      <span class="step" data-level="1"></span>
+      <span class="step" data-level="2"></span>
+      <span class="step" data-level="3"></span>
+      <span class="step" data-level="4"></span>
+    </div>
+    <button id="stuckBtn" class="stuck-btn" type="button">I'm stuck</button>
+    <textarea id="messageInput" class="composer__input" placeholder="Type your reasoning…" rows="1"></textarea>
+    <button id="sendBtn" class="primary-btn" type="button">Send</button>
+  </footer>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

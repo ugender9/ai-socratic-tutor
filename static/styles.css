@@ -1,0 +1,344 @@
+/* ---------------------------------------------------------------------- *
+ * Design tokens
+ *
+ * Subject: a Socratic dialogue -- the tutor never hands over the answer,
+ * the student climbs toward it one question at a time. Two ideas carry
+ * that through the whole UI: a recurring "?" mark beside every tutor
+ * line, and a staircase (not a progress bar) that fills in as hints
+ * escalate -- each step is a rung the student climbs, not a percentage.
+ * ---------------------------------------------------------------------- */
+:root {
+  --ink: #14171f;            /* page background */
+  --panel: #1b2030;          /* chat surface */
+  --panel-raised: #232a3d;   /* header / composer bar */
+  --line: #2d3349;           /* hairline borders */
+  --chalk: #ede9e1;          /* primary text */
+  --slate: #8089a0;          /* secondary text */
+  --amber: #e8a33d;          /* signature accent -- the tutor's voice */
+  --amber-dim: #5c4423;
+  --teal: #3f8e8c;           /* the student's voice */
+  --teal-dim: #1f3c3b;
+  --rose: #d9685c;           /* errors */
+
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-body: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--ink);
+  color: var(--chalk);
+  font-family: var(--font-body);
+}
+
+button, textarea, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------------- *
+ * Header
+ * ---------------------------------------------------------------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--panel-raised);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.wordmark-q {
+  display: inline-block;
+  color: var(--amber);
+  font-style: normal;
+  margin-right: 2px;
+}
+
+.subject-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.pill {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--slate);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.pill:hover { border-color: var(--amber); color: var(--chalk); }
+
+.pill.is-active {
+  background: var(--amber-dim);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--slate);
+  border-radius: var(--radius);
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ghost-btn:hover { color: var(--chalk); border-color: var(--slate); }
+
+/* ---------------------------------------------------------------------- *
+ * Start screen
+ * ---------------------------------------------------------------------- */
+.chat-shell {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.start-screen {
+  margin: auto;
+  padding: 32px 24px;
+  max-width: 520px;
+  text-align: left;
+}
+
+.start-screen__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 8px;
+}
+
+.start-screen__title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+.start-screen__hint {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 20px;
+}
+
+.start-screen__input {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--chalk);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+.start-screen__input::placeholder { color: #555c70; }
+
+.primary-btn {
+  background: var(--amber);
+  color: #1a1305;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.primary-btn:hover { filter: brightness(1.08); }
+.primary-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* ---------------------------------------------------------------------- *
+ * Chat thread
+ * ---------------------------------------------------------------------- */
+.chat-thread {
+  flex: 1;
+  padding: 24px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.msg {
+  display: flex;
+  gap: 10px;
+  max-width: 88%;
+}
+
+.msg--tutor { align-self: flex-start; }
+.msg--student { align-self: flex-end; flex-direction: row-reverse; }
+
+.msg__glyph {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.msg--tutor .msg__glyph {
+  background: var(--amber-dim);
+  color: var(--amber);
+}
+
+.msg--student .msg__glyph {
+  background: var(--teal-dim);
+  color: var(--teal);
+}
+
+.msg__bubble {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.msg--tutor .msg__bubble { border-top-left-radius: 2px; }
+.msg--student .msg__bubble {
+  border-top-right-radius: 2px;
+  background: var(--teal-dim);
+  border-color: #2a5755;
+}
+
+.msg--thinking .msg__bubble {
+  color: var(--slate);
+  font-style: italic;
+}
+
+.msg--error .msg__bubble {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+/* ---------------------------------------------------------------------- *
+ * Composer + staircase
+ * ---------------------------------------------------------------------- */
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--panel-raised);
+  border-top: 1px solid var(--line);
+}
+
+.staircase {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+  margin-bottom: 9px;
+}
+
+.staircase .step {
+  width: 7px;
+  border-radius: 2px 2px 0 0;
+  background: var(--line);
+}
+
+.staircase .step[data-level="1"] { height: 8px; }
+.staircase .step[data-level="2"] { height: 14px; }
+.staircase .step[data-level="3"] { height: 20px; }
+.staircase .step[data-level="4"] { height: 26px; }
+
+.staircase .step.is-filled { background: var(--amber); }
+
+.stuck-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--slate);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.stuck-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+.composer__input {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--chalk);
+  padding: 10px 14px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  resize: none;
+  max-height: 140px;
+}
+
+.composer__input::placeholder { color: #555c70; }
+
+/* ---------------------------------------------------------------------- *
+ * Small screens
+ * ---------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .topbar { padding: 10px 14px; }
+  .wordmark { font-size: 17px; }
+  .pill { padding: 5px 10px; font-size: 12px; }
+  .chat-thread { padding: 16px 12px 8px; }
+  .composer { padding: 10px 12px; }
+  .msg { max-width: 94%; }
+}
+
+/* ---------------------------------------------------------------------- *
+ * Reduced motion / accessibility
+ * ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
